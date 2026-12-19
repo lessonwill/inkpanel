@@ -1,0 +1,12 @@
+.env
+obj/
+.zig-cache/
+.zig-global/
+panel.key
+nas.pem
+nas-url.conf
+calendar.url
+*.sealed
+*.log
+*.zip
+tls/inkpanel-tested-backup

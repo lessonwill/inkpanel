@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const source=fs.readFileSync('server.mjs','utf8');
+const summary=vm.runInNewContext(source.slice(source.indexOf('function resetSummary'),source.indexOf('function readLimits'))+';resetSummary');
+assert.equal(summary(null),null);
+assert.equal(summary({availableCount:0}).count,0);
+assert.equal(summary({availableCount:5,credits:null}).expires,null);
+const a=summary({availableCount:3,credits:[{status:'expired',expiresAt:1},{status:'available',expiresAt:9},{status:'available',expiresAt:4}]});
+assert.equal(a.count,3);assert.equal(a.expires,4);
+console.log('Reset cases passed');

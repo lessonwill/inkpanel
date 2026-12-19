@@ -1,0 +1,8 @@
+*
+!server.mjs
+!Dockerfile
+
+!ical.mjs
+!agenda.mjs
+!ICAL-LICENSE.txt
+!test-agenda.mjs

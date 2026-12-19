@@ -1,0 +1,31 @@
+name: inkpanelcodex
+services:
+  usage:
+    build: .
+    image: inkpanel-codex:1
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_USE_ENV_PROXY: "1"
+      HTTP_PROXY: "${INK_HTTP_PROXY:-}"
+      HTTPS_PROXY: "${INK_HTTP_PROXY:-}"
+      NO_PROXY: localhost,127.0.0.1
+    ports:
+      - "${INK_NAS_IP:?set INK_NAS_IP}:8765:8765"
+    volumes:
+      - codex_state:/home/node/.codex
+      - tls:/run/ink:ro
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD","node","-e","require('net').connect(8765,'127.0.0.1').on('connect',()=>process.exit(0))"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+volumes:
+  codex_state:
+  tls:
+    external: true
+    name: inkpanel_tls

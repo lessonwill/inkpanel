@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "name": "InkPanel",
+      "priority": 1,
+      "action": "./start.sh",
+      "status": false
+    }
+  ]
+}
